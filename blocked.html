@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Site Blocked</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .container {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+      max-width: 500px;
+    }
+    h1 {
+      font-size: 3em;
+      margin: 0 0 20px 0;
+    }
+    p {
+      font-size: 1.2em;
+      margin: 20px 0;
+      line-height: 1.6;
+    }
+    .icon {
+      font-size: 5em;
+      margin-bottom: 20px;
+    }
+    .blocked-url {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 10px 20px;
+      border-radius: 10px;
+      margin: 20px 0;
+      word-break: break-all;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="icon">🚫</div>
+    <h1>Site Blocked</h1>
+    <p>This website has been blocked by the Block Site extension.</p>
+    <div class="blocked-url" id="blockedUrl"></div>
+    <p>If you need to access this site, remove it from your block list.</p>
+  </div>
+  <script>
+    // Display the URL that was blocked
+    const params = new URLSearchParams(window.location.search);
+    const blockedUrl = params.get('url') || 'Unknown URL';
+    document.getElementById('blockedUrl').textContent = blockedUrl;
+  </script>
+</body>
+</html>
